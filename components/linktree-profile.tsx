@@ -3,8 +3,6 @@
 import { useState } from 'react'
 import { Instagram, Facebook, Mail, ExternalLink, X, Send, Phone, User, MessageSquare, Tag } from 'lucide-react'
 import emailjs from '@emailjs/browser'
-import { useConfetti, ConfettiOverlay } from '../components/ConfettiOverlay'
-import { HarlequinHat } from "../components/HarlequinHat"
 
 const EMAILJS_SERVICE = 'service_zw5sudt'
 const EMAILJS_TEMPLATE = 'template_864uopk'
@@ -14,7 +12,6 @@ export function LinktreeProfile() {
   const [email, setEmail] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isSending, setIsSending] = useState(false)
-  const { pieces, spawn } = useConfetti()
 
   const [formData, setFormData] = useState({
     user_name: '',
@@ -23,11 +20,6 @@ export function LinktreeProfile() {
     user_phone: '',
     message: '',
   })
-
-  const handleScreenClick = (e: React.MouseEvent | React.TouchEvent) => {
-    const point = 'touches' in e ? e.touches[0] : (e as React.MouseEvent)
-    spawn(point.clientX, point.clientY)
-  }
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault()
@@ -70,44 +62,14 @@ export function LinktreeProfile() {
     <div
       style={{ background: '#11332c' }}
       className="min-h-screen flex flex-col items-center px-3 py-5 overflow-auto font-sans select-none"
-      onClick={handleScreenClick}
     >
-      <ConfettiOverlay pieces={pieces} />
-
-      {/* Decorative background stars */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
-        {STAR_POSITIONS.map((s, i) => (
-          <div
-            key={i}
-            className="absolute text-yellow-400"
-            style={{
-              left: s.x,
-              top: s.y,
-              fontSize: s.size,
-              animation: `star-twinkle ${s.dur}s ease-in-out infinite`,
-              animationDelay: `${s.delay}s`,
-              opacity: 0.15,
-            }}
-          >
-            ★
-          </div>
-        ))}
-      </div>
-
       <div className="w-full max-w-sm flex flex-col gap-2.5 relative" style={{ zIndex: 1 }}>
 
         {/* Header */}
         <section
-          style={{ background: '#275140', border: '1px solid rgba(255,215,0,0.2)' }}
+          style={{ background: '#275140', border: '1px solid #2d5c48' }}
           className="rounded-2xl p-5 text-center relative overflow-hidden"
         >
-          {/* Subtle Argentine stripe accent top */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] flex">
-            <div className="flex-1" style={{ background: '#74ACDF' }} />
-            <div className="flex-1" style={{ background: '#FFFFFF' }} />
-            <div className="flex-1" style={{ background: '#74ACDF' }} />
-          </div>
-
           <div className="flex justify-center mb-3 float-up">
             <img src="/qv-logo-claro.png" alt="Logo Quedé Verde" className="h-32 object-contain" />
           </div>
@@ -115,30 +77,13 @@ export function LinktreeProfile() {
             mates · termos · accesorios
           </p>
 
-          {/* World Cup badge */}
-          <div className="flex justify-center mb-4">
-            <div
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-bold tracking-widest uppercase"
-              style={{
-                background: 'linear-gradient(90deg, #74ACDF 0%, #FFFFFF 50%, #74ACDF 100%)',
-                color: '#003870',
-                border: '1px solid #FFD700',
-                boxShadow: '0 2px 10px rgba(255,215,0,0.3)',
-              }}
-            >
-              <span>★</span>
-              <span>Argentina Campeona</span>
-              <span>★</span>
-            </div>
-          </div>
-
           <div className="flex flex-col gap-2">
             <WebsiteButton href="https://quedeverde.shop/" />
             <LinkButton href="https://www.instagram.com/quedeverde.pna/" variant="outline">
               INSTAGRAM
             </LinkButton>
             <LinkButton
-              href="https://wa.me/5493436959359?text=Hey!%20Hola,%20me%20interesan%20tus%20productos%20"
+              href="https://wa.me/5493433005942?text=Hey!%20Hola,%20me%20interesan%20tus%20productos%20"
               variant="outline"
             >
               WHATSAPP
@@ -177,49 +122,19 @@ export function LinktreeProfile() {
           </form>
         </section>
 
-        {/* HOT SALE */}
+        {/* OFERTAS */}
         <a
           href="https://quedeverde.shop"
           target="_blank"
           rel="noopener noreferrer"
-          className="hot-sale-btn rounded-2xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition-transform hover:scale-[1.02] relative overflow-hidden"
-          style={{
-            background: 'linear-gradient(135deg, #003870 0%, #005faf 40%, #003870 100%)',
-            border: '2px solid #FFD700',
-          }}
-          onClick={(e) => e.stopPropagation()}
+          className="rounded-2xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition-transform hover:scale-[1.02]"
+          style={{ background: '#275140', border: '1px solid #dcceb6' }}
         >
-          {/* Flag stripes */}
-          <div className="absolute top-0 left-0 right-0 h-[4px] flex">
-            <div className="flex-1" style={{ background: '#74ACDF' }} />
-            <div className="flex-1" style={{ background: '#FFFFFF' }} />
-            <div className="flex-1" style={{ background: '#74ACDF' }} />
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 h-[4px] flex">
-            <div className="flex-1" style={{ background: '#74ACDF' }} />
-            <div className="flex-1" style={{ background: '#FFFFFF' }} />
-            <div className="flex-1" style={{ background: '#74ACDF' }} />
-          </div>
-
-          <div className="flex items-center gap-2 mb-1">
-            <span style={{ fontSize: 22 }}>🔥</span>
-            <span
-              className="font-serif font-black tracking-wide"
-              style={{
-                fontSize: 30,
-                background: 'linear-gradient(90deg, #FFD700 0%, #FFF5A0 40%, #FFD700 70%, #FFF5A0 100%)',
-                backgroundSize: '200% auto',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                animation: 'gold-shimmer 2s linear infinite',
-              }}
-            >
-              HOT SALE
-            </span>
-            <span style={{ fontSize: 22 }}>🔥</span>
-          </div>
-          <p className="text-[9px] font-bold tracking-[3px] uppercase" style={{ color: '#74ACDF' }}>
-            Ofertas especiales · Solo por tiempo limitado
+          <span className="font-serif font-black tracking-wide mb-1" style={{ fontSize: 28, color: '#dcceb6' }}>
+            OFERTAS
+          </span>
+          <p className="text-[9px] font-bold tracking-[3px] uppercase" style={{ color: '#8bab9c' }}>
+            Mirá las promos en la tienda
           </p>
         </a>
 
@@ -270,10 +185,6 @@ export function LinktreeProfile() {
           </div>
         </section>
 
-        {/* Tap hint */}
-        <p className="text-center text-[9px] tracking-widest pb-2" style={{ color: '#2d5c48' }}>
-          Toca la pantalla para celebrar
-        </p>
       </div>
 
       {/* Modal de contacto */}
@@ -328,7 +239,7 @@ export function LinktreeProfile() {
   )
 }
 
-// ─── WEBSITE button with harlequin hat and gold border ─────────────────────
+// ─── WEBSITE button ─────────────────────────────────────────────────────────
 
 function WebsiteButton({ href }: { href: string }) {
   return (
@@ -337,16 +248,11 @@ function WebsiteButton({ href }: { href: string }) {
       className="relative flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl text-[11px] font-medium tracking-widest uppercase group transition-all hover:opacity-90"
       style={{
         background: 'transparent',
-        border: '2px solid #FFD700',
-        color: '#FFD700',
-        boxShadow: '0 0 12px rgba(255,215,0,0.25), inset 0 0 8px rgba(255,215,0,0.05)',
+        border: '2px solid #dcceb6',
+        color: '#dcceb6',
       }}
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Hat floats above-left */}
-      <span className="absolute -top-5 left-4">
-        <HarlequinHat size={26} />
-      </span>
       <span>WEBSITE</span>
       <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-60 transition-opacity" />
     </a>
@@ -425,17 +331,3 @@ function ModalInput({
   )
 }
 
-// ─── Static star decoration positions ───────────────────────────────────────
-
-const STAR_POSITIONS = [
-  { x: '8%', y: '5%', size: 12, dur: 2.1, delay: 0 },
-  { x: '88%', y: '4%', size: 10, dur: 3.2, delay: 0.5 },
-  { x: '95%', y: '18%', size: 8, dur: 2.7, delay: 1.1 },
-  { x: '3%', y: '22%', size: 9, dur: 3.5, delay: 0.3 },
-  { x: '92%', y: '40%', size: 11, dur: 2.4, delay: 0.8 },
-  { x: '5%', y: '55%', size: 7, dur: 3.0, delay: 1.4 },
-  { x: '90%', y: '62%', size: 10, dur: 2.8, delay: 0.2 },
-  { x: '7%', y: '78%', size: 8, dur: 3.3, delay: 0.9 },
-  { x: '93%', y: '80%', size: 9, dur: 2.2, delay: 1.6 },
-  { x: '50%', y: '2%', size: 7, dur: 3.8, delay: 0.6 },
-]
